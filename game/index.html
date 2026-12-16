@@ -28,7 +28,8 @@
    Two island panels look identical... except for 13-14 sneaky
    changes. Click either panel to ring every difference.
    12 hand-tuned scenic levels, Blitz, Daily and Endless modes,
-   combos, hints, a magnifier, achievements and synthesized audio.
+   combos, hints, a magnifier, Blink Compare, achievements and
+   synthesized audio. v2: denser scenes, richer backdrops, more props.
    Everything is drawn procedurally on canvas; no assets, no network.
    ============================================================ */
 
@@ -1006,9 +1007,230 @@ const PAINTERS = {
       tri(c, bx, by, bx - s * 0.2, by - s * 0.11, bx - s * 0.2, by + s * 0.11); c.fill();
       tri(c, bx, by, bx + s * 0.2, by - s * 0.11, bx + s * 0.2, by + s * 0.11); c.fill();
     });
+  },
+  chest(c, p) {
+    const s = p.s;
+    c.fillStyle = "#8a5a30";
+    rr(c, -s * 0.85, -s * 0.15, s * 1.7, s * 0.95, s * 0.12); c.fill();
+    c.fillStyle = shade(p.color, -0.1);
+    c.beginPath();
+    c.moveTo(-s * 0.85, -s * 0.12);
+    c.quadraticCurveTo(0, -s * 1.05, s * 0.85, -s * 0.12);
+    c.closePath(); c.fill();
+    c.fillStyle = "rgba(255,255,255,.28)";
+    c.beginPath();
+    c.moveTo(-s * 0.6, -s * 0.2);
+    c.quadraticCurveTo(-s * 0.25, -s * 0.72, s * 0.18, -s * 0.78);
+    c.quadraticCurveTo(-s * 0.2, -s * 0.5, -s * 0.34, -s * 0.18);
+    c.closePath(); c.fill();
+    c.fillStyle = "#ffd94d";
+    [-0.62, 0.5].forEach(fx => { c.fillRect(s * fx, -s * 0.52, s * 0.13, s * 1.3); });
+    c.fillRect(-s * 0.85, -s * 0.2, s * 1.7, s * 0.14);
+    rr(c, -s * 0.2, -s * 0.22, s * 0.4, s * 0.5, s * 0.1); c.fill();
+    c.fillStyle = "#8a5a20";
+    circle(c, 0, s * 0.02, s * 0.1); c.fill();
+    c.fillRect(-s * 0.045, s * 0.02, s * 0.09, s * 0.17);
+    c.fillStyle = "#ffe066";
+    [-0.45, -0.15, 0.2, 0.48].forEach((fx, i) => {
+      circle(c, s * fx, s * (0.86 + (i % 2) * 0.1), s * 0.11); c.fill();
+    });
+  },
+  crab(c, p) {
+    const s = p.s;
+    c.strokeStyle = shade(p.color, -0.25);
+    c.lineWidth = s * 0.11; c.lineCap = "round";
+    [-1, 1].forEach(side => {
+      for (let i = 0; i < 3; i++) {
+        c.beginPath();
+        c.moveTo(side * s * 0.55, s * (0.25 + i * 0.18));
+        c.quadraticCurveTo(side * s * 1.05, s * (0.2 + i * 0.22), side * s * 1.12, s * (0.62 + i * 0.2));
+        c.stroke();
+      }
+      c.beginPath();
+      c.moveTo(side * s * 0.45, -s * 0.15);
+      c.quadraticCurveTo(side * s * 0.95, -s * 0.55, side * s * 0.92, -s * 0.88);
+      c.stroke();
+      c.fillStyle = p.color;
+      circle(c, side * s * 0.92, -s * 0.95, s * 0.3); c.fill();
+      c.fillStyle = shade(p.color, -0.3);
+      tri(c, side * s * 0.92, -s * 0.95, side * s * 1.22, -s * 1.18, side * s * 1.05, -s * 0.72); c.fill();
+    });
+    c.fillStyle = p.color;
+    ellipse(c, 0, s * 0.18, s * 0.78, s * 0.56); c.fill();
+    c.fillStyle = shade(p.color, 0.3);
+    ellipse(c, -s * 0.22, -s * 0.02, s * 0.4, s * 0.26); c.fill();
+    c.strokeStyle = shade(p.color, -0.35); c.lineWidth = s * 0.07;
+    c.beginPath(); c.arc(0, s * 0.28, s * 0.3, Math.PI * 0.15, Math.PI * 0.85); c.stroke();
+    [-0.24, 0.24].forEach(fx => {
+      c.strokeStyle = shade(p.color, -0.3); c.lineWidth = s * 0.08;
+      c.beginPath(); c.moveTo(s * fx, -s * 0.3); c.lineTo(s * fx, -s * 0.62); c.stroke();
+      c.fillStyle = "#ffffff"; circle(c, s * fx, -s * 0.7, s * 0.15); c.fill();
+      c.fillStyle = "#22223a"; circle(c, s * fx, -s * 0.7, s * 0.075); c.fill();
+    });
+  },
+  turtle(c, p) {
+    const s = p.s;
+    c.fillStyle = shade(p.color, 0.25);
+    ellipse(c, s * 0.82, -s * 0.28, s * 0.34, s * 0.28); c.fill();
+    ellipse(c, -s * 0.62, s * 0.62, s * 0.3, s * 0.16); c.fill();
+    ellipse(c, s * 0.55, s * 0.66, s * 0.32, s * 0.16); c.fill();
+    c.fillStyle = p.color;
+    c.beginPath();
+    c.moveTo(-s * 0.95, s * 0.55);
+    c.quadraticCurveTo(-s * 0.9, -s * 0.75, 0, -s * 0.82);
+    c.quadraticCurveTo(s * 0.9, -s * 0.75, s * 0.95, s * 0.55);
+    c.closePath(); c.fill();
+    c.strokeStyle = shade(p.color, -0.35); c.lineWidth = s * 0.07;
+    [[-0.42, -0.25, 0.3], [0.18, -0.42, 0.34], [0.52, 0.12, 0.27], [-0.18, 0.2, 0.3]].forEach(([fx, fy, fr]) => {
+      circle(c, s * fx, s * fy, s * fr); c.stroke();
+    });
+    c.fillStyle = "rgba(255,255,255,.35)";
+    ellipse(c, -s * 0.35, -s * 0.45, s * 0.34, s * 0.16); c.fill();
+    c.fillStyle = "#22223a"; circle(c, s * 0.95, -s * 0.36, s * 0.07); c.fill();
+    c.strokeStyle = "#22223a"; c.lineWidth = s * 0.05;
+    c.beginPath(); c.arc(s * 0.98, -s * 0.18, s * 0.13, Math.PI * 0.1, Math.PI * 0.7); c.stroke();
+  },
+  owl(c, p) {
+    const s = p.s;
+    c.fillStyle = shade(p.color, -0.15);
+    tri(c, -s * 0.62, -s * 0.55, -s * 0.3, -s * 1.0, -s * 0.08, -s * 0.62); c.fill();
+    tri(c, s * 0.62, -s * 0.55, s * 0.3, -s * 1.0, s * 0.08, -s * 0.62); c.fill();
+    c.fillStyle = p.color;
+    ellipse(c, 0, 0, s * 0.68, s * 0.88); c.fill();
+    c.fillStyle = shade(p.color, -0.22);
+    ellipse(c, -s * 0.66, s * 0.12, s * 0.24, s * 0.52); c.fill();
+    ellipse(c, s * 0.66, s * 0.12, s * 0.24, s * 0.52); c.fill();
+    c.fillStyle = "#fff6e3";
+    ellipse(c, 0, s * 0.38, s * 0.42, s * 0.48); c.fill();
+    c.strokeStyle = shade(p.color, -0.1); c.lineWidth = s * 0.06;
+    for (let i = 0; i < 3; i++) {
+      c.beginPath(); c.arc(0, s * (0.16 + i * 0.24), s * 0.26, Math.PI * 0.15, Math.PI * 0.85); c.stroke();
+    }
+    [-0.3, 0.3].forEach(fx => {
+      c.fillStyle = "#ffffff"; circle(c, s * fx, -s * 0.34, s * 0.27); c.fill();
+      c.fillStyle = "#ffb03a"; circle(c, s * fx, -s * 0.34, s * 0.17); c.fill();
+      c.fillStyle = "#22223a"; circle(c, s * fx, -s * 0.34, s * 0.09); c.fill();
+      c.fillStyle = "#ffffff"; circle(c, s * fx - s * 0.04, -s * 0.4, s * 0.035); c.fill();
+    });
+    c.fillStyle = "#f07f13";
+    tri(c, -s * 0.13, -s * 0.1, s * 0.13, -s * 0.1, 0, s * 0.08); c.fill();
+    c.strokeStyle = "#f07f13"; c.lineWidth = s * 0.09; c.lineCap = "round";
+    [-0.28, 0.28].forEach(fx => {
+      c.beginPath(); c.moveTo(s * fx, s * 0.86); c.lineTo(s * fx, s * 1.0); c.stroke();
+    });
+  },
+  frog(c, p) {
+    const s = p.s;
+    c.fillStyle = shade(p.color, -0.18);
+    ellipse(c, -s * 0.78, s * 0.55, s * 0.34, s * 0.22); c.fill();
+    ellipse(c, s * 0.78, s * 0.55, s * 0.34, s * 0.22); c.fill();
+    c.fillStyle = p.color;
+    ellipse(c, 0, s * 0.15, s * 0.82, s * 0.66); c.fill();
+    c.fillStyle = "#eaffea";
+    ellipse(c, 0, s * 0.42, s * 0.48, s * 0.36); c.fill();
+    [-0.42, 0.42].forEach(fx => {
+      c.fillStyle = p.color; circle(c, s * fx, -s * 0.52, s * 0.28); c.fill();
+      c.fillStyle = "#ffffff"; circle(c, s * fx, -s * 0.56, s * 0.19); c.fill();
+      c.fillStyle = "#22223a"; circle(c, s * fx, -s * 0.56, s * 0.09); c.fill();
+      c.fillStyle = "#ffffff"; circle(c, s * fx - s * 0.04, -s * 0.62, s * 0.035); c.fill();
+    });
+    c.strokeStyle = shade(p.color, -0.4); c.lineWidth = s * 0.07; c.lineCap = "round";
+    c.beginPath(); c.arc(0, -s * 0.08, s * 0.42, Math.PI * 0.18, Math.PI * 0.82); c.stroke();
+    c.fillStyle = "rgba(255,130,170,.75)";
+    ellipse(c, -s * 0.58, s * 0.05, s * 0.16, s * 0.1); c.fill();
+    ellipse(c, s * 0.58, s * 0.05, s * 0.16, s * 0.1); c.fill();
+    c.fillStyle = shade(p.color, -0.25);
+    [[-0.3, -0.28], [0.05, -0.38], [0.34, -0.24]].forEach(([fx, fy]) => {
+      circle(c, s * fx, s * fy, s * 0.07); c.fill();
+    });
+  },
+  cupcake(c, p) {
+    const s = p.s;
+    c.fillStyle = shade(p.color, -0.25);
+    c.beginPath();
+    c.moveTo(-s * 0.68, s * 0.05);
+    c.lineTo(s * 0.68, s * 0.05);
+    c.lineTo(s * 0.48, s * 0.92);
+    c.lineTo(-s * 0.48, s * 0.92);
+    c.closePath(); c.fill();
+    c.strokeStyle = "rgba(255,255,255,.45)"; c.lineWidth = s * 0.07;
+    [-0.42, -0.14, 0.14, 0.42].forEach(fx => {
+      c.beginPath(); c.moveTo(s * fx, s * 0.1); c.lineTo(s * fx * 0.72, s * 0.88); c.stroke();
+    });
+    c.fillStyle = p.color;
+    circle(c, -s * 0.5, -s * 0.08, s * 0.36); c.fill();
+    circle(c, s * 0.5, -s * 0.08, s * 0.36); c.fill();
+    circle(c, 0, -s * 0.34, s * 0.46); c.fill();
+    c.fillStyle = shade(p.color, 0.3);
+    circle(c, -s * 0.16, -s * 0.52, s * 0.28); c.fill();
+    const sprinkles = ["#ff5252", "#ffd94d", "#4dc3ff", "#7ed957", "#ffffff"];
+    sprinkles.forEach((col, i) => {
+      c.strokeStyle = col; c.lineWidth = s * 0.07; c.lineCap = "round";
+      const sx = s * (-0.42 + i * 0.21), sy = s * (-0.28 + (i % 2) * 0.22);
+      c.beginPath(); c.moveTo(sx, sy); c.lineTo(sx + s * 0.13, sy - s * 0.07); c.stroke();
+    });
+    c.fillStyle = "#e63950"; circle(c, 0, -s * 0.88, s * 0.19); c.fill();
+    c.fillStyle = "rgba(255,255,255,.7)"; circle(c, -s * 0.06, -s * 0.95, s * 0.06); c.fill();
+    c.strokeStyle = "#3f7d3a"; c.lineWidth = s * 0.06;
+    c.beginPath();
+    c.moveTo(0, -s * 1.02);
+    c.quadraticCurveTo(s * 0.16, -s * 1.18, s * 0.3, -s * 1.12);
+    c.stroke();
+  },
+  guitar(c, p) {
+    const s = p.s;
+    c.save();
+    c.rotate(-0.5);
+    c.fillStyle = "#8a5a30";
+    rr(c, -s * 0.11, -s * 1.25, s * 0.22, s * 1.05, s * 0.07); c.fill();
+    c.fillStyle = shade(p.color, -0.2);
+    rr(c, -s * 0.17, -s * 1.45, s * 0.34, s * 0.3, s * 0.09); c.fill();
+    c.fillStyle = p.color;
+    circle(c, 0, s * 0.48, s * 0.62); c.fill();
+    circle(c, 0, -s * 0.08, s * 0.46); c.fill();
+    c.fillStyle = shade(p.color, 0.28);
+    circle(c, -s * 0.2, s * 0.28, s * 0.36); c.fill();
+    c.fillStyle = "#3a2410";
+    circle(c, 0, s * 0.08, s * 0.24); c.fill();
+    c.strokeStyle = "#ffd94d"; c.lineWidth = s * 0.05;
+    circle(c, 0, s * 0.08, s * 0.3); c.stroke();
+    c.fillStyle = "#5a3a1a";
+    rr(c, -s * 0.3, s * 0.62, s * 0.6, s * 0.13, s * 0.05); c.fill();
+    c.strokeStyle = "rgba(255,255,255,.75)"; c.lineWidth = s * 0.025;
+    [-0.08, 0, 0.08].forEach(fx => {
+      c.beginPath(); c.moveTo(s * fx, -s * 1.32); c.lineTo(s * fx, s * 0.68); c.stroke();
+    });
+    c.restore();
+  },
+  telescope(c, p) {
+    const s = p.s;
+    c.strokeStyle = "#6b4a26"; c.lineWidth = s * 0.13; c.lineCap = "round";
+    [[-0.62, 1.0], [0.05, 1.05], [0.66, 0.92]].forEach(([fx, fy]) => {
+      c.beginPath(); c.moveTo(0, s * 0.18); c.lineTo(s * fx, s * fy); c.stroke();
+    });
+    c.save();
+    c.translate(0, -s * 0.28);
+    c.rotate(-0.62);
+    c.fillStyle = p.color;
+    rr(c, -s * 0.95, -s * 0.24, s * 1.55, s * 0.48, s * 0.2); c.fill();
+    c.fillStyle = shade(p.color, 0.35);
+    rr(c, -s * 0.95, -s * 0.24, s * 1.55, s * 0.18, s * 0.09); c.fill();
+    c.fillStyle = "#ffd94d";
+    [-0.55, 0.05, 0.5].forEach(fx => { c.fillRect(s * fx, -s * 0.27, s * 0.13, s * 0.54); });
+    c.fillStyle = "#bfe9ff";
+    ellipse(c, s * 0.62, 0, s * 0.13, s * 0.24); c.fill();
+    c.fillStyle = "#3a4a86";
+    rr(c, -s * 1.22, -s * 0.13, s * 0.3, s * 0.26, s * 0.08); c.fill();
+    c.restore();
+    c.fillStyle = "#ffd94d"; circle(c, 0, s * 0.18, s * 0.14); c.fill();
+    c.fillStyle = "#fff3b0";
+    [[0.72, -0.95], [1.0, -0.55], [0.45, -1.2]].forEach(([fx, fy]) => {
+      tri(c, s * fx, s * fy - s * 0.16, s * fx - s * 0.05, s * fy, s * fx + s * 0.05, s * fy); c.fill();
+      tri(c, s * fx, s * fy + s * 0.16, s * fx - s * 0.05, s * fy, s * fx + s * 0.05, s * fy); c.fill();
+    });
   }
 };
-const FLIPPABLE = { boat: 1, bird: 1, flag: 1, house: 1, cat: 1, fish: 1, sign: 1, stall: 1, teapot: 1, lighthouse: 1, tent: 1, anchor: 1 };
+const FLIPPABLE = { boat: 1, bird: 1, flag: 1, house: 1, cat: 1, fish: 1, sign: 1, stall: 1, teapot: 1, lighthouse: 1, tent: 1, anchor: 1, crab: 1, turtle: 1, owl: 1, frog: 1, telescope: 1, guitar: 1 };
 /* ---------- levels / themes ---------- */
 const PW = 612, PH = 648;               // one panel, in design units
 const PANEL_Y = 104, PANEL_AX = 14, PANEL_BX = 654;
@@ -1019,84 +1241,84 @@ const LEVELS = [
     ground: "#2e7fb8", groundKind: "water", horizon: 0.52, particles: "none",
     skyProps: ["bird", "cloud", "kite", "balloon"],
     midProps: ["boat", "lighthouse", "boat", "flag", "bird"],
-    groundProps: ["barrel", "crate", "anchor", "lamp", "flag", "boat", "sign", "cat"],
+    groundProps: ["barrel", "crate", "anchor", "lamp", "flag", "boat", "sign", "cat", "chest", "crab", "turtle", "guitar"],
     palette: ["#e74c3c", "#f39c12", "#27ae60", "#2980d9", "#8e44ad", "#e84393", "#16a3a3", "#d35400"] },
   { name: "Forest Camp", sub: "Tents under the tall pines",
     sky: ["#a8e0ff", "#e8ffd9"], sun: "#fff7ae", sunPos: [0.16, 0.16], far: "#4a8f5d", farKind: "trees",
     ground: "#57a85e", groundKind: "grass", horizon: 0.46, particles: "fireflies",
     skyProps: ["bird", "cloud", "butterfly", "kite"],
     midProps: ["pine", "tree", "tent", "pine", "house"],
-    groundProps: ["mushroom", "lantern", "flower", "cat", "rock", "tent", "apple", "sign"],
+    groundProps: ["mushroom", "lantern", "flower", "cat", "rock", "tent", "apple", "sign", "owl", "frog", "guitar", "chest"],
     palette: ["#e74c3c", "#f39c12", "#e84393", "#8e44ad", "#2980d9", "#d35400", "#16a3a3", "#c0392b"] },
   { name: "Desert Oasis", sub: "Palms around a hidden pool",
     sky: ["#ffd98a", "#fff3d6"], sun: "#fff0a0", sunPos: [0.5, 0.18], far: "#e0a458", farKind: "dunes",
     ground: "#f2c879", groundKind: "sand", horizon: 0.5, particles: "none",
     skyProps: ["bird", "cloud", "balloon", "kite"],
     midProps: ["palm", "tent", "palm", "rock", "sign"],
-    groundProps: ["cactus", "teapot", "gem", "barrel", "flower", "cat", "rock", "lantern"],
+    groundProps: ["cactus", "teapot", "gem", "barrel", "flower", "cat", "rock", "lantern", "chest", "telescope", "turtle", "cupcake"],
     palette: ["#c0392b", "#2980d9", "#27ae60", "#8e44ad", "#e84393", "#d35400", "#16a3a3", "#b03a5b"] },
   { name: "Snowy Village", sub: "Chimney smoke and warm windows",
     sky: ["#8fb8e8", "#e6f2ff"], sun: "#ffffff", sunPos: [0.84, 0.15], far: "#a9c6e8", farKind: "mountains",
     ground: "#f4f9ff", groundKind: "snow", horizon: 0.5, particles: "snow",
     skyProps: ["snowflake", "cloud", "bird", "star"],
     midProps: ["house", "pine", "house", "pine", "lamp"],
-    groundProps: ["snowman", "lamp", "pine", "cat", "crate", "sign", "lantern", "tree"],
+    groundProps: ["snowman", "lamp", "pine", "cat", "crate", "sign", "lantern", "tree", "owl", "cupcake", "guitar", "chest"],
     palette: ["#c0392b", "#2980d9", "#27ae60", "#e67e22", "#8e44ad", "#e84393", "#16a3a3", "#d4ac0d"] },
   { name: "Coral Reef", sub: "A garden under the waves",
     sky: ["#1b6ca8", "#39b5c9"], sun: null, sunPos: [0.5, 0.1], far: "#155e8a", farKind: "coral",
     ground: "#e8d8a8", groundKind: "reef", horizon: 0.78, particles: "bubbles",
     skyProps: ["fish", "fish", "star", "gem"],
     midProps: ["fish", "coral", "fish", "shell", "coral"],
-    groundProps: ["coral", "shell", "star", "gem", "anchor", "mushroom", "rock", "fish"],
+    groundProps: ["coral", "shell", "star", "gem", "anchor", "mushroom", "rock", "fish", "crab", "turtle", "chest", "frog"],
     palette: ["#ff6b35", "#e84393", "#ffd94d", "#8e44ad", "#ff5252", "#4dc3ff", "#7ed957", "#ff9f43"] },
   { name: "Night Market", sub: "Lanterns, stalls and street cats",
     sky: ["#2b2a5e", "#7a4a8c"], sun: "#f7f3d9", sunPos: [0.85, 0.16], far: "#3d3468", farKind: "buildings",
     ground: "#4a3f66", groundKind: "street", horizon: 0.55, particles: "stars",
     skyProps: ["lantern", "star", "bird", "balloon"],
     midProps: ["stall", "house", "stall", "lamp", "flag"],
-    groundProps: ["stall", "teapot", "cat", "lantern", "crate", "barrel", "sign", "gem"],
+    groundProps: ["stall", "teapot", "cat", "lantern", "crate", "barrel", "sign", "gem", "cupcake", "guitar", "owl", "chest"],
     palette: ["#ff5252", "#ffb03a", "#ffd94d", "#4dc3ff", "#e84393", "#7ed957", "#b388ff", "#ff8c42"] },
   { name: "Sunny Farm", sub: "Windmill over the pumpkin patch",
     sky: ["#8fd8ff", "#fff6cf"], sun: "#fff3b0", sunPos: [0.12, 0.17], far: "#7ab86a", farKind: "hills",
     ground: "#6fbf5a", groundKind: "grass", horizon: 0.48, particles: "none",
     skyProps: ["kite", "bird", "cloud", "butterfly"],
     midProps: ["windmill", "house", "tree", "windmill", "tent"],
-    groundProps: ["pumpkin", "apple", "crate", "barrel", "flower", "cat", "sign", "rock"],
+    groundProps: ["pumpkin", "apple", "crate", "barrel", "flower", "cat", "sign", "rock", "frog", "owl", "cupcake", "guitar"],
     palette: ["#e74c3c", "#f39c12", "#2980d9", "#e84393", "#8e44ad", "#d35400", "#16a3a3", "#c0392b"] },
   { name: "Moon Base", sub: "Rockets parked on grey dust",
     sky: ["#0d1233", "#2a3566"], sun: "#dfe9ff", sunPos: [0.14, 0.18], far: "#3a4470", farKind: "mountains",
     ground: "#9aa3b8", groundKind: "moon", horizon: 0.62, particles: "stars",
     skyProps: ["planet", "star", "rocket", "gem"],
     midProps: ["rocket", "planet", "flag", "house", "star"],
-    groundProps: ["flag", "gem", "crate", "rock", "lantern", "cat", "sign", "barrel"],
+    groundProps: ["flag", "gem", "crate", "rock", "lantern", "cat", "sign", "barrel", "telescope", "chest", "owl", "cupcake"],
     palette: ["#ff5252", "#4dc3ff", "#ffd94d", "#7ed957", "#e84393", "#b388ff", "#ff8c42", "#3ae0c8"] },
   { name: "Jungle Ruins", sub: "Stone idols in the green deep",
     sky: ["#b8ecc8", "#eaffea"], sun: "#fff7ae", sunPos: [0.5, 0.14], far: "#2e7d4f", farKind: "trees",
     ground: "#3f9e57", groundKind: "grass", horizon: 0.44, particles: "fireflies",
     skyProps: ["butterfly", "bird", "cloud", "kite"],
     midProps: ["palm", "tree", "palm", "rock", "house"],
-    groundProps: ["mushroom", "gem", "cat", "flower", "rock", "lantern", "apple", "sign"],
+    groundProps: ["mushroom", "gem", "cat", "flower", "rock", "lantern", "apple", "sign", "frog", "owl", "turtle", "chest"],
     palette: ["#e74c3c", "#f39c12", "#e84393", "#2980d9", "#8e44ad", "#ffd94d", "#16a3a3", "#d35400"] },
   { name: "Autumn Park", sub: "Amber leaves and kite weather",
     sky: ["#ffb37a", "#ffe9c9"], sun: "#ffe9a8", sunPos: [0.82, 0.2], far: "#c96f3f", farKind: "hills",
     ground: "#d98a4a", groundKind: "grass", horizon: 0.5, particles: "leaves",
     skyProps: ["kite", "bird", "cloud", "balloon"],
     midProps: ["tree", "house", "tree", "lamp", "windmill"],
-    groundProps: ["pumpkin", "cat", "lamp", "sign", "apple", "mushroom", "crate", "flower"],
+    groundProps: ["pumpkin", "cat", "lamp", "sign", "apple", "mushroom", "crate", "flower", "owl", "guitar", "cupcake", "frog"],
     palette: ["#c0392b", "#d35400", "#b9770e", "#7d3c98", "#2980d9", "#e84393", "#148f77", "#935116"] },
   { name: "Lighthouse Coast", sub: "Dusk over the rocky shore",
     sky: ["#5a7fc9", "#ffb3a0"], sun: "#ffd9a8", sunPos: [0.2, 0.34], far: "#46639e", farKind: "mountains",
     ground: "#2a6f97", groundKind: "water", horizon: 0.56, particles: "none",
     skyProps: ["bird", "cloud", "star", "kite"],
     midProps: ["lighthouse", "boat", "lighthouse", "boat", "flag"],
-    groundProps: ["anchor", "shell", "rock", "barrel", "lamp", "cat", "crate", "sign"],
+    groundProps: ["anchor", "shell", "rock", "barrel", "lamp", "cat", "crate", "sign", "crab", "turtle", "chest", "telescope"],
     palette: ["#e74c3c", "#f39c12", "#2980d9", "#e84393", "#27ae60", "#8e44ad", "#16a3a3", "#d35400"] },
   { name: "Candy Town", sub: "Gumdrops, balloons and tea",
     sky: ["#ffd1ec", "#fff3fa"], sun: "#fff0f6", sunPos: [0.85, 0.16], far: "#f2a7d3", farKind: "hills",
     ground: "#ffc7e3", groundKind: "grass", horizon: 0.5, particles: "none",
     skyProps: ["balloon", "cloud", "butterfly", "kite"],
     midProps: ["house", "tree", "house", "stall", "windmill"],
-    groundProps: ["umbrella", "teapot", "gem", "cat", "flower", "apple", "flag", "lantern"],
+    groundProps: ["umbrella", "teapot", "gem", "cat", "flower", "apple", "flag", "lantern", "cupcake", "guitar", "frog", "chest"],
     palette: ["#e84393", "#8e44ad", "#2980d9", "#e74c3c", "#16a3a3", "#f39c12", "#27ae60", "#d6336c"] }
 ];
 
@@ -1335,6 +1557,58 @@ function paintBackdrop(theme, seed) {
     }
   }
 
+  // festive bunting strung across the sky (identical on both panels)
+  const buntRng = mulberry32(seed ^ 0xB07A);
+  for (let strand = 0; strand < 2; strand++) {
+    const y0 = 14 + strand * 52, sag = 44 + buntRng() * 22;
+    const x0 = strand === 0 ? -12 : PW * 0.42;
+    const x1 = strand === 0 ? PW * 0.58 : PW + 12;
+    c.strokeStyle = "rgba(40,36,70,.55)";
+    c.lineWidth = 2.4;
+    c.beginPath();
+    c.moveTo(x0, y0);
+    c.quadraticCurveTo((x0 + x1) / 2, y0 + sag * 2, x1, y0 + 8);
+    c.stroke();
+    const flags = 9;
+    for (let i = 1; i < flags; i++) {
+      const t = i / flags;
+      const fx = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * ((x0 + x1) / 2) + t * t * x1;
+      const fy = (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * (y0 + sag * 2) + t * t * (y0 + 8);
+      c.fillStyle = theme.palette[(i + strand * 3) % theme.palette.length];
+      if ((i + strand) % 2 === 0) {
+        tri(c, fx - 13, fy, fx + 13, fy, fx, fy + 30); c.fill();
+      } else {
+        const glow = c.createRadialGradient(fx, fy + 16, 2, fx, fy + 16, 22);
+        glow.addColorStop(0, "rgba(255,230,160,.85)");
+        glow.addColorStop(1, "rgba(255,230,160,0)");
+        c.fillStyle = glow; circle(c, fx, fy + 16, 22); c.fill();
+        c.fillStyle = "#ffe9a8";
+        ellipse(c, fx, fy + 16, 9, 12); c.fill();
+        c.fillStyle = "#c98a2e";
+        c.fillRect(fx - 5, fy + 2, 10, 5);
+      }
+    }
+  }
+
+  // foreground corner framing: soft dark foliage / rock silhouettes
+  const fgRng = mulberry32(seed ^ 0xF00D);
+  c.fillStyle = "rgba(16,20,48,.34)";
+  [-1, 1].forEach(side => {
+    const baseX = side < 0 ? -18 : PW + 18;
+    for (let i = 0; i < 7; i++) {
+      const r = 34 + fgRng() * 52;
+      circle(c, baseX + side * -fgRng() * 46, PH - i * 26 - fgRng() * 18, r); c.fill();
+    }
+    for (let i = 0; i < 5; i++) {
+      ellipse(c, baseX + side * -fgRng() * 60, 8 + i * 20, 30 + fgRng() * 36, 15 + fgRng() * 12); c.fill();
+    }
+  });
+  // scattered foreground sparkles along the bottom edge
+  for (let i = 0; i < 34; i++) {
+    c.fillStyle = "rgba(255,255,255," + (0.25 + fgRng() * 0.5) + ")";
+    circle(c, fgRng() * PW, PH - 8 - fgRng() * 42, 1.3 + fgRng() * 2.1); c.fill();
+  }
+
   // soft vignette
   const vg = c.createRadialGradient(PW / 2, PH / 2, PH * 0.42, PW / 2, PH / 2, PH * 0.85);
   vg.addColorStop(0, "rgba(0,0,0,0)");
@@ -1378,9 +1652,9 @@ function generateScene(theme, seed, diffCount) {
     }
   }
 
-  place(theme.skyProps, 11, 52, Math.max(130, horizonY - 120), 21, 33, 72);
-  place(theme.midProps, 15, horizonY - 70, horizonY + 62, 26, 40, 66);
-  place(theme.groundProps, 30, Math.min(horizonY + 64, PH - 210), PH - 50, 29, 47, 60);
+  place(theme.skyProps, 13, 52, Math.max(130, horizonY - 120), 20, 32, 66);
+  place(theme.midProps, 18, horizonY - 74, horizonY + 64, 25, 39, 60);
+  place(theme.groundProps, 38, Math.min(horizonY + 58, PH - 224), PH - 48, 27, 44, 54);
 
   // choose difference hosts: well spread, big enough to see, rings fully in frame
   const order = props.map((p, i) => i).sort(() => rng() - 0.5);
@@ -1513,7 +1787,9 @@ const ACHIEVEMENTS = [
   { id: "levels5",  icon: "🗺", name: "Island Hopper",  desc: "Clear 5 campaign levels" },
   { id: "levels12", icon: "👑", name: "Mirror Master",  desc: "Clear all 12 campaign levels" },
   { id: "endless5", icon: "♾", name: "Endless Voyager", desc: "Clear 5 scenes in Endless" },
-  { id: "hunter",   icon: "🏹", name: "Difference Hunter", desc: "Find 100 differences in total" }
+  { id: "hunter",   icon: "🏹", name: "Difference Hunter", desc: "Find 100 differences in total" },
+  { id: "blink",    icon: "👁", name: "Blink Master",    desc: "Use Blink Compare to flicker A over B" },
+  { id: "combo12",  icon: "🌋", name: "Volcano Eyes",    desc: "Reach a x12 combo" }
 ];
 let toasts = [];
 function unlock(id) {
@@ -1535,6 +1811,7 @@ const G = {
   combo: 0, bestCombo: 0, lastFindAt: -99,
   elapsed: 0, timeLeft: 0, paused: false,
   magnifier: false, mouse: { x: -99, y: -99 },
+  blinkT: 0, blinksLeft: 3,
   fx: [], floaters: [], wrongMarks: [], hintPulse: null,
   message: "", messageT: 0,
   blitzFound: 0, endlessScenes: 0, streak: 0,
@@ -1598,6 +1875,7 @@ function resetRun() {
   G.mistakes = 0; G.hints = 3; G.hintsUsed = 0;
   G.score = 0; G.combo = 0; G.bestCombo = 0; G.lastFindAt = -99;
   G.elapsed = 0; G.paused = false; G.magnifier = false;
+  G.blinkT = 0; G.blinksLeft = 3;
   G.message = ""; G.messageT = 0;
 }
 function say(text) { G.message = text; G.messageT = 4; }
@@ -1626,6 +1904,7 @@ function attemptFind(panel, sx, sy) {
     G.bestCombo = Math.max(G.bestCombo, G.combo);
     if (G.combo >= 5) unlock("combo5");
     if (G.combo >= 8) unlock("combo8");
+    if (G.combo >= 12) unlock("combo12");
     const pts = 100 + (G.combo - 1) * 50;
     G.score += pts;
     G.fx.push({ d: best, t: 0 });
@@ -1661,6 +1940,18 @@ function useHint() {
   G.hintPulse = { d: open[(Math.random() * open.length) | 0], t: 0 };
   AudioSys.hint();
   say("Hint: look inside the amber ring");
+}
+
+/* Blink Compare: flicker panel A over panel B so changed spots jump out.
+   Three charges per scene; the flicker runs for about two seconds. */
+function useBlink() {
+  if (G.screen !== "play" || G.paused || G.blinkT > 0) return;
+  if (G.blinksLeft <= 0) { say("No Blink Compare charges left"); return; }
+  G.blinksLeft--;
+  G.blinkT = 2.4;
+  unlock("blink");
+  AudioSys.hint();
+  say("Blink Compare! Watch panel B flicker");
 }
 
 function starsFor() {
@@ -1895,6 +2186,22 @@ function drawPlay() {
     text(ctx, panel === 0 ? "A" : "B", px + 34, PANEL_Y + 30, 21, "#ffffff", "center", 900);
   });
 
+  // Blink Compare flicker: panel A flashes over panel B
+  if (G.blinkT > 0 && !G.paused) {
+    const phase = Math.floor(G.animT / 0.38) % 2;
+    if (phase === 0) {
+      ctx.save();
+      rr(ctx, PANEL_BX, PANEL_Y, PW, PH, 16); ctx.clip();
+      ctx.drawImage(panelCanvasA, PANEL_BX, PANEL_Y);
+      ctx.restore();
+    }
+    ctx.strokeStyle = "#4dc3ff"; ctx.lineWidth = 5;
+    rr(ctx, PANEL_BX, PANEL_Y, PW, PH, 16); ctx.stroke();
+    ctx.fillStyle = "rgba(10,30,70,.88)";
+    rr(ctx, PANEL_BX + PW / 2 - 128, PANEL_Y + 14, 256, 40, 20); ctx.fill();
+    text(ctx, "👁 BLINK COMPARE", PANEL_BX + PW / 2, PANEL_Y + 35, 21, "#bfe9ff", "center", 900);
+  }
+
   // magnifier lens
   if (G.magnifier && !G.paused) drawLens();
 
@@ -2014,11 +2321,12 @@ function drawHUD() {
   text(ctx, comboTxt, 866, 66, 31, G.combo >= 5 ? "#ff8c42" : "#ffffff", "center", 900);
 
   // buttons
-  button(916, 20, 78, 64, "💡 " + G.hints, () => useHint(), { size: 21 });
-  button(1002, 20, 62, 64, "🔍", () => { G.magnifier = !G.magnifier; }, { size: 25, active: G.magnifier });
-  button(1072, 20, 62, 64, G.paused ? "▶" : "⏸", () => { G.paused = !G.paused; }, { size: 25 });
-  button(1142, 20, 62, 64, save.muted ? "🔇" : "🔊", () => AudioSys.setMuted(!save.muted), { size: 25 });
-  button(1212, 20, 58, 64, "☰", () => { G.screen = "menu"; }, { size: 26 });
+  button(906, 20, 72, 64, "💡 " + G.hints, () => useHint(), { size: 20 });
+  button(984, 20, 56, 64, "🔍", () => { G.magnifier = !G.magnifier; }, { size: 23, active: G.magnifier });
+  button(1046, 20, 62, 64, "👁 " + G.blinksLeft, () => useBlink(), { size: 19, active: G.blinkT > 0 });
+  button(1114, 20, 52, 64, G.paused ? "▶" : "⏸", () => { G.paused = !G.paused; }, { size: 23 });
+  button(1172, 20, 52, 64, save.muted ? "🔇" : "🔊", () => AudioSys.setMuted(!save.muted), { size: 23 });
+  button(1230, 20, 42, 64, "☰", () => { G.screen = "menu"; }, { size: 24 });
 }
 function drawBottomBar() {
   ctx.fillStyle = "rgba(16,22,52,.92)";
@@ -2041,7 +2349,7 @@ function drawBottomBar() {
   if (G.message && G.messageT > 0) {
     text(ctx, G.message, W / 2 + 60, 777, 19, "#ffe9a8", "center", 800);
   } else {
-    text(ctx, "Click either panel where they differ  ·  H hint  ·  P pause  ·  R restart", W / 2 + 60, 777, 17, "#8fa3e8", "center", 600);
+    text(ctx, "Click either panel where they differ  ·  H hint  ·  B blink compare  ·  P pause  ·  R restart", W / 2 + 60, 777, 17, "#8fa3e8", "center", 600);
   }
   // hearts (campaign/daily) or mode stat
   if (G.mode === "campaign" || G.mode === "daily") {
@@ -2143,7 +2451,7 @@ function drawMenu() {
     AudioSys.ensure();
     if (save.music) AudioSys.startMusic(); else AudioSys.stopMusic();
   }, { size: 20 });
-  text(ctx, "12 islands · 13–14 differences each · combos, hints & a magnifier · progress saves on this device",
+  text(ctx, "12 islands · 13–14 differences each · combos, hints, magnifier & Blink Compare · progress saves on this device",
     W / 2, 730, 18, "#93a7e8", "center", 600);
 
   if (G.showHelp) drawHelp();
@@ -2164,15 +2472,46 @@ function drawHelp() {
     "🔥  Find differences quickly in a row to build a combo multiplier.",
     "💡  Stuck? A hint rings one difference in amber (3 per scene).",
     "🔍  Toggle the magnifier for a 2.1x zoom lens.",
+    "👁  Blink Compare flickers A over B (3 charges, key B).",
     "★★★  Finish fast, clean and hint-free for three stars.",
-    "⌨  Keys: H hint · P pause · R restart · M mute · Esc menu"
+    "⌨  Keys: H hint · B blink · P pause · R restart · M mute · Esc menu"
   ];
   lines.forEach((line, i) =>
-    text(ctx, line, W / 2 - 330, 246 + i * 40, 21, "#e8eeff", "left", 600));
+    text(ctx, line, W / 2 - 330, 240 + i * 36, 20, "#e8eeff", "left", 600));
   button(W / 2 - 110, 586, 220, 58, "Got it!", () => { G.showHelp = false; }, { primary: true, size: 23 });
 }
 function drawMap() {
   fullBackdrop(0, levelSeed(0), 0.55);
+  // sea life around the route: waves, clouds, boats and island palms
+  const mapRng = mulberry32(20261216);
+  ctx.strokeStyle = "rgba(255,255,255,.4)";
+  ctx.lineWidth = 3; ctx.lineCap = "round";
+  for (let i = 0; i < 46; i++) {
+    const wx = 30 + mapRng() * (W - 90), wy = 150 + mapRng() * (H - 210);
+    const len = 22 + mapRng() * 44;
+    ctx.beginPath();
+    ctx.moveTo(wx, wy);
+    ctx.quadraticCurveTo(wx + len / 2, wy - 7, wx + len, wy);
+    ctx.stroke();
+  }
+  drawProp(ctx, { kind: "cloud", x: 150, y: 150, s: 34, color: "#ffffff", flip: 1, v: 0.3 });
+  drawProp(ctx, { kind: "cloud", x: 1120, y: 138, s: 28, color: "#ffffff", flip: -1, v: 0.7 });
+  drawProp(ctx, { kind: "bird", x: 330, y: 140, s: 24, color: "#ffd94d", flip: 1, v: 0.2 });
+  drawProp(ctx, { kind: "bird", x: 960, y: 168, s: 20, color: "#ff8fab", flip: -1, v: 0.6 });
+  drawProp(ctx, { kind: "boat", x: 92, y: 660, s: 40, color: "#e74c3c", flip: 1, v: 0.4 });
+  drawProp(ctx, { kind: "boat", x: 1196, y: 420, s: 34, color: "#16a3a3", flip: -1, v: 0.8 });
+  drawProp(ctx, { kind: "palm", x: 64, y: 430, s: 42, color: "#27ae60", flip: 1, v: 0.5 });
+  drawProp(ctx, { kind: "lighthouse", x: 1218, y: 668, s: 40, color: "#e74c3c", flip: 1, v: 0.1 });
+  drawProp(ctx, { kind: "crab", x: 1130, y: 724, s: 26, color: "#ff6b35", flip: -1, v: 0.9 });
+  drawProp(ctx, { kind: "turtle", x: 210, y: 724, s: 28, color: "#27ae60", flip: 1, v: 0.2 });
+  // star progress bar
+  const starFrac = totalStars() / 36;
+  ctx.fillStyle = "rgba(255,255,255,.18)";
+  rr(ctx, W / 2 - 230, 140, 460, 16, 8); ctx.fill();
+  const barGrad = ctx.createLinearGradient(W / 2 - 230, 0, W / 2 + 230, 0);
+  barGrad.addColorStop(0, "#ffb03a"); barGrad.addColorStop(1, "#ffe066");
+  ctx.fillStyle = barGrad;
+  if (starFrac > 0) { rr(ctx, W / 2 - 230, 140, Math.max(16, 460 * starFrac), 16, 8); ctx.fill(); }
   text(ctx, "CHOOSE YOUR ISLAND", W / 2, 74, 48, "#ffffff", "center", 900);
   text(ctx, "★ " + totalStars() + " / 36 stars   ·   clear an island to unlock the next", W / 2, 122, 21, "#cfe0ff", "center", 700);
   button(28, 28, 118, 52, "← Menu", () => { G.screen = "menu"; }, { size: 20 });
@@ -2313,7 +2652,7 @@ function drawAchievements() {
   button(28, 28, 118, 52, "← Menu", () => { G.screen = "menu"; }, { size: 20 });
   ACHIEVEMENTS.forEach((a, i) => {
     const col = i % 3, row = (i / 3) | 0;
-    const x = 90 + col * 380, y = 156 + row * 118, w = 360, h = 102;
+    const x = 90 + col * 380, y = 148 + row * 104, w = 360, h = 90;
     const got = save.achievements.includes(a.id);
     ctx.fillStyle = got ? "rgba(39,53,110,.95)" : "rgba(30,36,66,.8)";
     rr(ctx, x, y, w, h, 16); ctx.fill();
@@ -2382,6 +2721,7 @@ window.addEventListener("keydown", e => {
     return;
   }
   if (k === "h") useHint();
+  else if (k === "b") useBlink();
   else if (k === "p" || k === " ") { G.paused = !G.paused; e.preventDefault(); }
   else if (k === "r") restartScene();
   else if (k === "escape") G.screen = "menu";
@@ -2397,6 +2737,7 @@ function update(dt) {
       if (G.timeLeft <= 0) { G.timeLeft = 0; gameOver(true); }
     }
     if (G.combo > 0 && G.elapsed - G.lastFindAt > 6) G.combo = 0;
+    if (G.blinkT > 0) G.blinkT = Math.max(0, G.blinkT - dt);
   }
   G.fx = G.fx.filter(f => (f.t += dt) < 0.5);
   G.floaters = G.floaters.filter(f => (f.t += dt) < 1.15);
@@ -2442,7 +2783,7 @@ function setupShot(kind) {
     startCampaign(0);
     G.elapsed = 83; G.score = 2450; G.combo = 4; G.bestCombo = 4; G.lastFindAt = 83;
     G.mistakes = 1; G.hints = 2; G.hintsUsed = 1;
-    G.found = G.total - 4;
+    G.found = G.total - 3;
     G.scene.diffs.slice(0, G.found).forEach(d => { d.found = true; });
     G.floaters = [{ x: PANEL_BX + 330, y: PANEL_Y + 210, text: "+250  x4", t: 0.25 }];
     say("Nice! " + remaining() + " differences still hiding…");
@@ -2453,9 +2794,16 @@ function setupShot(kind) {
     G.scene.diffs.slice(0, 6).forEach(d => { d.found = true; });
     G.found = 6;
     G.magnifier = true;
+    G.blinkT = 2.0; G.blinksLeft = 2;
     G.mouse = { x: PANEL_BX + 330, y: PANEL_Y + 330 };
     G.floaters = [{ x: PANEL_AX + 300, y: PANEL_Y + 240, text: "+350  x6 🔥", t: 0.2 }];
     say("Combo x6 — keep the streak alive!");
+  } else if (kind === "menu") {
+    save.stars = { 0: 3, 1: 3, 2: 2, 3: 3, 4: 1, 5: 2 };
+    save.unlocked = 7;
+    save.best = { blitz: 27, endless: 6 };
+    save.dailyStreak = 4;
+    G.screen = "menu";
   } else if (kind === "map") {
     save.stars = { 0: 3, 1: 3, 2: 2, 3: 3, 4: 1, 5: 2 };
     save.unlocked = 7;

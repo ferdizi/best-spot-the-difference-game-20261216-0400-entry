@@ -20,8 +20,10 @@ that saves in `localStorage`.
 Harbor Dawn · Forest Camp · Desert Oasis · Snowy Village · Coral Reef ·
 Night Market · Sunny Farm · Moon Base · Jungle Ruins · Autumn Park ·
 Lighthouse Coast · Candy Town. Each island is dense with boats, lanterns,
-cats, rockets, corals and dozens more hand-drawn props over layered skies,
-silhouettes and textured ground or water.
+cats, rockets, corals, treasure chests, crabs, turtles, owls, frogs,
+cupcakes, guitars, telescopes and dozens more hand-drawn props over layered
+skies with festive bunting, silhouettes, foreground framing and textured
+ground or water. Scenes pack roughly 70 props per panel.
 
 ## Modes
 
@@ -40,10 +42,13 @@ silhouettes and textured ground or water.
 - Combo multiplier for quick consecutive finds, floating score popups
 - 5 hearts in Campaign/Daily; mistakes cost score and hearts
 - 3 hints per scene (amber pulsing ring), 2.1x magnifier lens, pause
-- 15 achievements with unlock toasts, best scores, daily streak
+- Blink Compare: flicker panel A over panel B so changes jump out
+  (3 charges per scene, eye button or `B` key)
+- 17 achievements with unlock toasts, best scores, daily streak
 - Synthesized audio: rising combo chimes, wrong buzz, hint sparkle, win
   fanfare and a gentle ambient pad loop — no audio files
-- Keyboard: `H` hint · `P` pause · `R` restart · `M` mute · `Esc` menu
+- Keyboard: `H` hint · `B` blink compare · `P` pause · `R` restart ·
+  `M` mute · `Esc` menu
 - Responsive scaling, crisp on retina displays, works fully offline
 
 ## How to play
